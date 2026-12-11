@@ -18,6 +18,7 @@
 
 package io.ballerina.lib.aws.secretmanager;
 
+import io.ballerina.lib.aws.ClientConfigUtils;
 import io.ballerina.lib.aws.EndpointConfigUtils;
 import io.ballerina.lib.aws.auth.ProviderFactory;
 import io.ballerina.runtime.api.Environment;
@@ -45,11 +46,12 @@ public final class NativeClientAdaptor {
     private NativeClientAdaptor() {
     }
 
-    private static SecretsManagerClient buildClient(ConnectionConfig connectionConfig) {
+    static SecretsManagerClient buildClient(ConnectionConfig connectionConfig) {
         SecretsManagerClientBuilder builder = SecretsManagerClient.builder()
                 .region(connectionConfig.region())
                 .credentialsProvider(connectionConfig.credentialsProvider());
         EndpointConfigUtils.applyEndpointConfig(builder, connectionConfig.endpointConfig());
+        ClientConfigUtils.applyClientConfig(builder, connectionConfig.settings());
         return builder.build();
     }
 

@@ -1,5 +1,5 @@
 [package]
-distribution = "2201.12.0"
+distribution = "2201.13.0"
 org = "ballerinax"
 name = "aws.secretmanager"
 version = "@toml.version@"
@@ -179,3 +179,9 @@ groupId = "org.reactivestreams"
 artifactId = "reactive-streams"
 version = "@reactivestreams.version@"
 path = "./lib/reactive-streams-@reactivestreams.version@.jar"
+
+[[platform.java21.dependency]]
+groupId = "commons-codec"
+artifactId = "commons-codec"
+version = "@commons.codec.version@"
+path = "./lib/commons-codec-@commons.codec.version@.jar"

@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Add the `proxy`, `secureSocket`, `timeout`, `retryConfig` and `poolConfig` client settings to `ConnectionConfig` by including the shared `aws:ClientConfig` record. They apply to the Secrets Manager client and the STS/SSO calls of the assume-role, web identity and SSO credential options. ([Restore proxy, TLS and other client settings in the AWS connectors](https://github.com/ballerina-platform/ballerina-library/issues/10074))
+
+### Changed
+- Requires Ballerina Swan Lake Update 13 (2201.13.0) or later, as `ballerinax/aws` 1.2.0 does.
+- Bundle `commons-codec`, which the SDK's HTTP client needs for proxy authentication.
+- Upgrade the AWS SDK for Java to 2.42.0 and `ballerinax/aws` to 1.2.0.
+
+## [1.0.1] - 2026-09-01
+
+### Added
 - Add examples for AWS secrets manager usage
 
 ## [1.0.0] - 2026-09-01 

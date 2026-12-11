@@ -16,6 +16,7 @@
 
 import ballerina/constraint;
 import ballerina/jballerina.java;
+import ballerinax/aws;
 
 # AWS Secret Manager client.
 public isolated client class Client {
@@ -31,6 +32,7 @@ public isolated client class Client {
     # + configs - The connection configurations
     # + return - A `secretmanager:Error` if the initialization failed
     public isolated function init(*ConnectionConfig configs) returns Error? {
+        aws:logInsecureClientConfig(configs?.secureSocket, "aws.secretmanager");
         return self.externInit(configs);
     }
 
